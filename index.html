@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiMax University — Campus Virtuel Immersif & Digital Twin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050b18',
+              900: '#0a1428',
+              800: '#10203d',
+              700: '#183058',
+            },
+            emerald: {
+              ufhb: '#0f7a4a',
+              glow: '#14a363',
+            },
+            amber: {
+              gold: '#f59e0b',
+              light: '#fcd34d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle futuristic glow */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a1428; }
+    ::-webkit-scrollbar-thumb { background: #183058; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    .glass-card {
+      background: rgba(16, 32, 61, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .gold-border {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .tab-active {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(15, 122, 74, 0.15));
+      border-left: 3px solid #f59e0b;
+      color: #ffffff;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.06); }
+    }
+    .pulse-soft { animation: pulseSoft 2.4s infinite ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Notification Toast (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-navy-800 border border-amber-gold/50 px-4 py-3 shadow-2xl text-sm text-white flex items-center gap-3 animate-fade">
+    <span id="toast-icon" class="text-amber-gold text-lg">✦</span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <div class="flex flex-1 min-h-screen">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-navy-900 border-r border-white/10 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <!-- Brand Header -->
+        <div class="p-5 border-b border-white/10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-gold via-amber-light to-emerald-ufhb flex items-center justify-center shadow-lg shadow-amber-gold/20">
+                <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 9l10 6 10-6-10-6zM2 17l10 6 10-6M2 13l10 6 10-6"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">PiMax <span class="text-amber-gold">University</span></h1>
+                <p class="text-[11px] text-emerald-glow font-medium mt-1">Campus Virtuel &amp; Digital Twin</p>
+              </div>
+            </div>
+            <button id="close-sidebar" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">✕</button>
+          </div>
+          <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-emerald-ufhb/20 border border-emerald-ufhb/40 text-[11px] text-emerald-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-glow pulse-soft"></span>
+            <span>PEE-UFHB • Formation TICE / VR</span>
+          </div>
+        </div>
+
+        <!-- Active AI Professor Card -->
+        <div class="p-4 border-b border-white/10">
+          <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-2">Professeur IA Principal</p>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-amber-gold/25">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-ufhb to-navy-700 border border-amber-gold flex items-center justify-center font-bold text-amber-light text-sm shrink-0">
+              KJ
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">Pr KOBENAN Signo Joseph</p>
+              <p class="text-[11px] text-amber-light truncate">Directeur PEE-UFHB • Mentor IA</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 space-y-1 flex-1" aria-label="Navigation principale">
+          <button data-tab="dashboard" class="nav-btn tab-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="text-base">🏠</span>
+            <span>Tableau de bord</span>
+          </button>
+          <button data-tab="student" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="text-base">🎓</span>
+            <span>Espace Personnel &amp; Syllabus</span>
+          </button>
+          <button data-tab="vr" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="text-base">🥽</span>
+            <span>Coworking VR &amp; Digital Twin</span>
+          </button>
+          <button data-tab="agents" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="text-base">🤖</span>
+            <span>4 Agents IA &amp; QCM</span>
+          </button>
+          <button data-tab="professor" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="text-base">🧭</span>
+            <span>Supervision Professeur IA</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Learner Switcher Footer -->
+      <div class="p-4 border-t border-white/10 bg-navy-950/60">
+        <label for="learner-select" class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold block mb-1.5">Apprenant / Enseignant actif</label>
+        <select id="learner-select" class="w-full rounded-xl bg-navy-800 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-gold">
+          <option value="djoko">Dr KOUADIO Djoko Luis Stéphane (DEHL)</option>
+          <option value="marie">Aïcha KONE (Étudiante M1 Espagnol)</option>
+          <option value="yao">Jean-Marc YAO (Étudiant L3 Espagnol)</option>
+        </select>
+        <p class="text-[10px] text-slate-400 mt-2 truncate" id="sidebar-email">djokoluiskouadio@gmail.com</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOPBAR -->
+      <header class="sticky top-0 z-30 h-16 bg-navy-900/85 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar" class="lg:hidden p-2 rounded-lg bg-white/5 text-white hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h2 id="page-title" class="text-base lg:text-lg font-bold text-white truncate">Tableau de bord — PiMax University</h2>
+            <p class="text-[11px] text-slate-400 hidden sm:block truncate">Université Félix Houphouët-Boigny • UFR LLC • Filière Espagnole (DEHL)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="announcement-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-gold/15 border border-amber-gold/30 text-[11px] text-amber-light font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-gold"></span>
+            Formation 12–17 mars 2025
+          </span>
+          <button onclick="switchTab('agents')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-ufhb to-emerald-glow text-white text-xs font-semibold hover:brightness-110 transition shadow-lg shadow-emerald-ufhb/25">
+            Ouvrir les Agents IA
+          </button>
+        </div>
+      </header>
+
+      <!-- ANNOUNCEMENT BANNER -->
+      <div id="campus-banner" class="mx-4 lg:mx-8 mt-4 rounded-xl bg-gradient-to-r from-emerald-ufhb/25 via-navy-800 to-amber-gold/15 border border-emerald-glow/30 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-amber-gold font-bold shrink-0">📢 Annonce du Campus :</span>
+          <span id="campus-announcement-text" class="text-slate-200 truncate">Bienvenue sur PiMax University ! Le module immersif « Poesía y teatro del Siglo de Oro (L3) » est ouvert dans le Corral de Comedias VR.</span>
+        </div>
+        <button onclick="document.getElementById('campus-banner').classList.add('hidden')" class="text-slate-400 hover:text-white shrink-0">✕</button>
+      </div>
+
+      <!-- TAB CONTAINERS -->
+      <main class="flex-1 p-4 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel animate-fade space-y-6">
+          <!-- Hero Welcome -->
+          <div class="rounded-2xl bg-gradient-to-br from-navy-800 via-navy-900 to-emerald-ufhb/30 border border-white/10 p-6 lg:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="space-y-2 max-w-2xl relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-gold/15 border border-amber-gold/30 text-amber-light text-xs font-semibold">
+                <span>✦ Pôle de l'Étudiant Entrepreneur (PEE-UFHB)</span>
+              </div>
+              <h3 class="text-2xl lg:text-3xl font-extrabold text-white leading-tight">
+                Bienvenue sur <span class="text-amber-gold">PiMax University</span>, votre Campus Virtuel Immersif
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Supervisé par le <strong>Pr KOBENAN Signo Joseph</strong> (Agent IA Professeur principal), ce campus connecte l'espace personnel de <strong>Dr KOUADIO Djoko Luis Stéphane</strong> (24 cours de littérature espagnole, syllabus et livre des exercices) à un espace de <strong>Coworking VR &amp; Digital Twin</strong> et 4 Agents IA spécialisés.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="switchTab('student')" class="px-4 py-2 rounded-xl bg-amber-gold text-navy-950 text-xs font-bold hover:bg-amber-light transition">
+                  Accéder aux 24 Cours
+                </button>
+                <button onclick="switchTab('vr')" class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/15 transition">
+                  Entrer dans le Coworking VR
+                </button>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 w-full lg:w-80 shrink-0 relative z-10 border-amber-gold/30">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-gold to-emerald-ufhb flex items-center justify-center text-navy-950 font-extrabold text-lg">PK</div>
+                <div>
+                  <p class="text-sm font-bold text-white">Pr KOBENAN Signo Joseph</p>
+                  <p class="text-xs text-emerald-glow">Agent IA Professeur &amp; Mentor</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300 italic leading-relaxed">
+                « Mon rôle est d'accompagner chaque apprenant vers l'excellence académique, l'innovation techno-pédagogique (FOAD/MOOC/VR) et la maîtrise des métiers du numérique. »
+              </p>
+              <button onclick="switchTab('professor')" class="mt-3 w-full py-2 rounded-xl bg-emerald-ufhb/30 border border-emerald-glow/40 text-emerald-200 text-xs font-semibold hover:bg-emerald-ufhb/50 transition">
+                Ouvrir le panneau Professeur IA
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-slate-400 font-medium">Cours intégrés (DEHL)</p>
+              <p class="text-3xl font-extrabold text-white mt-1" id="kpi-courses">24</p>
+              <p class="text-[11px] text-emerald-glow mt-2">Semestre 1 (14) • Semestre 2 (10)</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-slate-400 font-medium">Agents IA pédagogiques</p>
+              <p class="text-3xl font-extrabold text-amber-gold mt-1">4</p>
+              <p class="text-[11px] text-slate-300 mt-2">CM • TD • TP VR • Métiers</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-slate-400 font-medium">Salles Coworking VR</p>
+              <p class="text-3xl font-extrabold text-white mt-1">5</p>
+              <p class="text-[11px] text-emerald-glow mt-2">Corral de Comedias &amp; Digital Twin</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-slate-400 font-medium">Progression du parcours</p>
+              <p class="text-3xl font-extrabold text-emerald-glow mt-1">78%</p>
+              <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-ufhb to-amber-gold rounded-full" style="width: 78%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Access to 4 AI Agents -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-base font-bold text-white">Accès rapide aux 4 Agents IA spécialisés</h4>
+              <button onclick="switchTab('agents')" class="text-xs text-amber-gold hover:underline">Voir tout →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button onclick="selectAgentAndGo('cm')" class="text-left glass-card hover:border-blue-400/50 rounded-2xl p-4 transition group">
+                <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-lg mb-3">📘</div>
+                <p class="text-sm font-bold text-white group-hover:text-blue-300 transition">Agent 1 : Syllabus &amp; CM</p>
+                <p class="text-xs text-slate-400 mt-1">Synthèses, plans de cours, objectifs et bibliographies des 24 cours.</p>
+              </button>
+              <button onclick="selectAgentAndGo('td')" class="text-left glass-card hover:border-emerald-400/50 rounded-2xl p-4 transition group">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg mb-3">✍️</div>
+                <p class="text-sm font-bold text-white group-hover:text-emerald-300 transition">Agent 2 : TD &amp; Exercices</p>
+                <p class="text-xs text-slate-400 mt-1">Commentaires de textes, dissertations et correction des QCM.</p>
+              </button>
+              <button onclick="selectAgentAndGo('tp')" class="text-left glass-card hover:border-amber-400/50 rounded-2xl p-4 transition group">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg mb-3">🥽</div>
+                <p class="text-sm font-bold text-white group-hover:text-amber-300 transition">Agent 3 : TP VR &amp; Twin</p>
+                <p class="text-xs text-slate-400 mt-1">Scénarios expérientiels immersifs : Corral de Comedias, métrique, cinéma.</p>
+              </button>
+              <button onclick="selectAgentAndGo('career')" class="text-left glass-card hover:border-purple-400/50 rounded-2xl p-4 transition group">
+                <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-lg mb-3">💼</div>
+                <p class="text-sm font-bold text-white group-hover:text-purple-300 transition">Agent 4 : Métiers &amp; Carrière</p>
+                <p class="text-xs text-slate-400 mt-1">Débouchés, édition numérique, MOOC/FOAD, médiation et entretiens.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlighted Course Card -->
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-gold flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-light">Cours phare • UE LSO660601 / ECUE LSO6606012</span>
+              <h4 class="text-lg font-bold text-white mt-0.5">Poesía y teatro del Siglo de Oro (Licence 3 • 30h)</h4>
+              <p class="text-xs text-slate-300 mt-1">Enseignant : Dr KOUADIO Djoko Luis Stéphane • 4 chapitres complets • TP VR dans le Corral de Comedias • Grille /20 points intégrée.</p>
+            </div>
+            <button onclick="switchTab('student')" class="px-4 py-2 rounded-xl bg-emerald-ufhb text-white text-xs font-semibold hover:bg-emerald-glow transition shrink-0">
+              Explorer le module
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT SPACE & SYLLABUS -->
+        <section id="tab-student" class="tab-panel hidden animate-fade space-y-6">
+          <!-- Profile Header -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div id="learner-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-ufhb to-amber-gold flex items-center justify-center text-navy-950 font-extrabold text-2xl shrink-0">
+                KD
+              </div>
+              <div>
+                <h3 id="learner-name" class="text-xl font-bold text-white">Dr KOUADIO Djoko Luis Stéphane</h3>
+                <p id="learner-role" class="text-xs text-amber-light font-medium mt-0.5">Maître de Conférences • UFR LLC • Département d'Études Hispaniques et Lusophones (DEHL)</p>
+                <p class="text-xs text-slate-400 mt-1">Université Félix Houphouët-Boigny • Email : <span id="learner-email">djokoluiskouadio@gmail.com</span> • Formation TICE : 12–17 mars 2025</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-center">
+                <p class="text-lg font-extrabold text-emerald-glow">24</p>
+                <p class="text-[10px] text-slate-400 uppercase">Cours</p>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-center">
+                <p class="text-lg font-extrabold text-amber-gold">6</p>
+                <p class="text-[10px] text-slate-400 uppercase">Crédits UE</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capabilités / Compétences -->
+          <div class="glass-card rounded-2xl p-5">
+            <h4 class="text-sm font-bold text-white mb-3">Carnet de compétences &amp; capabilités</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex justify-between mb-1.5"><span class="text-slate-200 font-medium">Analyse littéraire</span><span class="text-amber-gold font-bold">92%</span></div>
+                <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-amber-gold" style="width:92%"></div></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex justify-between mb-1.5"><span class="text-slate-200 font-medium">Ingénierie FOAD / MOOC</span><span class="text-emerald-glow font-bold">88%</span></div>
+                <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-emerald-glow" style="width:88%"></div></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex justify-between mb-1.5"><span class="text-slate-200 font-medium">Pédagogie VR / Twin</span><span class="text-blue-400 font-bold">76%</span></div>
+                <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-blue-400" style="width:76%"></div></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex justify-between mb-1.5"><span class="text-slate-200 font-medium">Recherche &amp; CAMES</span><span class="text-purple-400 font-bold">95%</span></div>
+                <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:95%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Module: Poesía y teatro del Siglo de Oro -->
+          <div class="glass-card rounded-2xl p-6 border border-amber-gold/30 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-gold">Module détaillé • Licence 3 • Semestre 2</span>
+                <h4 class="text-xl font-serif font-bold text-white mt-0.5">Poesía y teatro del Siglo de Oro</h4>
+                <p class="text-xs text-slate-400">UE : LSO660601 (6 crédits) • ECUE : LSO6606012 (3 crédits) • Volume horaire : 30 heures</p>
+              </div>
+              <button onclick="selectAgentAndGo('tp')" class="px-4 py-2 rounded-xl bg-amber-gold text-navy-950 text-xs font-bold hover:bg-amber-light transition shrink-0">
+                Lancer le TP VR (Corral)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <!-- 4 Chapters -->
+              <div class="lg:col-span-2 space-y-3">
+                <h5 class="text-sm font-bold text-emerald-glow">Plan du cours en 4 chapitres</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p class="font-bold text-white">Chapitre I — Poesía del Siglo de Oro</p>
+                    <p class="text-slate-300 mt-1">Formes (soneto, letrilla, égloga, romance) et thèmes (amor, mitología, tempus fugit, desengaño). Garcilaso, Góngora (culteranismo) et Quevedo (conceptismo).</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p class="font-bold text-white">Chapitre II — Teatro del Siglo de Oro</p>
+                    <p class="text-slate-300 mt-1">Rupture des 3 unités aristotéliciennes, 3 jornadas, polimetría, mélange tragique/comique et fonctions sociales dans les corrales de comedias.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p class="font-bold text-white">Chapitre III — Lope de Vega &amp; Comedia Nueva</p>
+                    <p class="text-slate-300 mt-1"><em>Arte nuevo de hacer comedias en este tiempo</em>, dynamisme dramatique, personnages archétypiques et théâtre national accessible.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p class="font-bold text-white">Chapitre IV — Calderón &amp; La vida es sueño</p>
+                    <p class="text-slate-300 mt-1">Profondeur philosophique, destin et libre arbitre, allégories baroques et monologue de Segismundo (<em>« ¿Qué es la vida? Un frenesí... »</em>).</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-navy-950/70 border border-white/10 text-xs">
+                  <p class="font-semibold text-amber-light mb-1">Bibliographie recommandée</p>
+                  <p class="text-slate-300">Garcilaso de la Vega, <em>Poesía completa</em> (Cátedra, 2006) • Calderón de la Barca, <em>La vida es sueño</em> (Biblioteca Clásica, 1996) • Arellano, <em>Historia del teatro español del siglo XVII</em> (Cátedra, 1995) • Maravall, <em>La cultura del Barroco</em> (Ariel, 1975).</p>
+                </div>
+              </div>
+
+              <!-- Evaluation Grid /20 -->
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between">
+                <div>
+                  <h5 class="text-sm font-bold text-amber-light mb-3">Grille d'évaluation (/ 20 pts)</h5>
+                  <ul class="space-y-2 text-xs">
+                    <li class="flex justify-between border-b border-white/10 pb-1.5"><span class="text-slate-200">Compréhension profonde</span><span class="font-bold text-white">4 pts</span></li>
+                    <li class="flex justify-between border-b border-white/10 pb-1.5"><span class="text-slate-200">Pertinence de l'analyse</span><span class="font-bold text-white">4 pts</span></li>
+                    <li class="flex justify-between border-b border-white/10 pb-1.5"><span class="text-slate-200">Usage d'exemples textuels</span><span class="font-bold text-white">4 pts</span></li>
+                    <li class="flex justify-between border-b border-white/10 pb-1.5"><span class="text-slate-200">Clarté &amp; structure</span><span class="font-bold text-white">3 pts</span></li>
+                    <li class="flex justify-between border-b border-white/10 pb-1.5"><span class="text-slate-200">Qualité linguistique</span><span class="font-bold text-white">3 pts</span></li>
+                    <li class="flex justify-between pb-1"><span class="text-slate-200">Bibliographie minimale</span><span class="font-bold text-white">2 pts</span></li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-2 border-t border-amber-gold/30 flex justify-between items-center text-sm">
+                  <span class="font-bold text-slate-200">Total</span>
+                  <span class="font-extrabold text-amber-gold">20 / 20</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24 Courses Syllabus (Semestre 1 & Semestre 2) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-base font-bold text-white">Semestre 1 <span class="text-emerald-glow text-xs font-normal">(Cours 1 à 14)</span></h4>
+              </div>
+              <div id="semester1-list" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-base font-bold text-white">Semestre 2 <span class="text-amber-gold text-xs font-normal">(Cours 15 à 24)</span></h4>
+              </div>
+              <div id="semester2-list" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. COWORKING VR & DIGITAL TWIN -->
+        <section id="tab-vr" class="tab-panel hidden animate-fade space-y-6">
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <!-- Isometric Campus Canvas -->
+            <div class="xl:col-span-2 glass-card rounded-2xl p-5 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 class="text-lg font-bold text-white">Campus Virtuel Isométrique — VR &amp; Digital Twin</h3>
+                  <p class="text-xs text-slate-400">Cliquez sur une salle virtuelle pour la sélectionner, voir les avatars et lancer un TP expérientiel.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btn-mic" onclick="toggleMedia('mic')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition">
+                    🎤 Micro : OFF
+                  </button>
+                  <button id="btn-cam" onclick="toggleMedia('cam')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition">
+                    📷 Caméra : OFF
+                  </button>
+                </div>
+              </div>
+              <div class="relative w-full h-[380px] sm:h-[420px] rounded-xl overflow-hidden border border-white/10 bg-navy-950">
+                <canvas id="vr-canvas" class="w-full h-full cursor-pointer block"></canvas>
+                <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-navy-900/90 border border-white/10 text-[11px] text-slate-300">
+                  Salle active : <span id="vr-active-label" class="text-amber-gold font-bold">Scène Théâtre VR — Corral de Comedias</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Room Details & Scenario -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-ufhb/30 border border-emerald-glow/40 text-emerald-200 text-[10px] font-bold uppercase">En ligne</span>
+                  <span id="room-capacity" class="text-xs text-slate-400">12 avatars connectés</span>
+                </div>
+                <h4 id="room-title" class="text-lg font-bold text-white">Scène Théâtre VR — Corral de Comedias</h4>
+                <p id="room-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  Reconstitution en jumeau numérique d'un corral espagnol du XVIIe siècle pour la mise en scène interactive de <em>La vida es sueño</em> de Pedro Calderón de la Barca.
+                </p>
+
+                <div class="mt-4">
+                  <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Avatars connectés</p>
+                  <div id="room-avatars" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="mt-4 p-3 rounded-xl bg-navy-950/70 border border-amber-gold/25">
+                  <p class="text-[11px] font-bold text-amber-light mb-1">Scénario de TP Expérientiel</p>
+                  <p id="room-scenario" class="text-xs text-slate-300 leading-relaxed">
+                    Placer Segismundo au centre du patio, régler l'éclairage baroque (clair-obscur) et analyser la résonance du monologue : « ¿Qué es la vida? Un frenesí... ».
+                  </p>
+                </div>
+              </div>
+
+              <button onclick="launchVrSession()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-gold to-amber-light text-navy-950 font-bold text-xs hover:brightness-110 transition">
+                Lancer la session expérientielle VR
+              </button>
+            </div>
+          </div>
+
+          <!-- Collaborative Whiteboard -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <h4 class="text-sm font-bold text-white">Tableau blanc collaboratif partagé</h4>
+                <p class="text-[11px] text-slate-400">Dessinez un schéma de mise en scène, un plan de commentaire ou une carte mentale avec vos pairs.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="setBrushColor('#f59e0b')" class="w-6 h-6 rounded-full bg-amber-gold border-2 border-white/60" title="Or"></button>
+                <button onclick="setBrushColor('#14a363')" class="w-6 h-6 rounded-full bg-emerald-glow border-2 border-white/20" title="Vert UFHB"></button>
+                <button onclick="setBrushColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border-2 border-white/20" title="Blanc"></button>
+                <button onclick="clearWhiteboard()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">Effacer</button>
+              </div>
+            </div>
+            <div class="w-full h-56 rounded-xl overflow-hidden border border-white/10 bg-navy-950">
+              <canvas id="whiteboard-canvas" class="w-full h-full block touch-none"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 4 AI AGENTS & INTERACTIVE QCM -->
+        <section id="tab-agents" class="tab-panel hidden animate-fade space-y-6">
+          <!-- Agent Selector -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button data-agent="cm" class="agent-select-btn p-4 rounded-2xl border text-left transition bg-blue-500/15 border-blue-400/60">
+              <p class="text-xs font-bold text-blue-300">Agent 1 • CM</p>
+              <p class="text-sm font-bold text-white mt-0.5">Syllabus &amp; Cours Magistraux</p>
+            </button>
+            <button data-agent="td" class="agent-select-btn p-4 rounded-2xl border text-left transition glass-card border-white/10">
+              <p class="text-xs font-bold text-emerald-glow">Agent 2 • TD</p>
+              <p class="text-sm font-bold text-white mt-0.5">Exercices &amp; Commentaires</p>
+            </button>
+            <button data-agent="tp" class="agent-select-btn p-4 rounded-2xl border text-left transition glass-card border-white/10">
+              <p class="text-xs font-bold text-amber-gold">Agent 3 • TP</p>
+              <p class="text-sm font-bold text-white mt-0.5">VR &amp; Digital Twin</p>
+            </button>
+            <button data-agent="career" class="agent-select-btn p-4 rounded-2xl border text-left transition glass-card border-white/10">
+              <p class="text-xs font-bold text-purple-300">Agent 4 • Métiers</p>
+              <p class="text-sm font-bold text-white mt-0.5">Expérience Professionnelle</p>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Live Gemini Chat -->
+            <div class="lg:col-span-2 glass-card rounded-2xl flex flex-col h-[560px] overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-navy-900/60">
+                <div>
+                  <h4 id="active-agent-name" class="text-sm font-bold text-white">Agent 1 : Syllabus &amp; Cours Magistraux (CM)</h4>
+                  <p id="active-agent-desc" class="text-[11px] text-slate-400">Connecté en direct via Gemini API • Contextualisé aux 24 cours de Dr Kouadio Djoko</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-ufhb/25 border border-emerald-glow/40 text-emerald-200 text-[10px] font-semibold">IA Active</span>
+              </div>
+
+              <!-- Quick Prompts -->
+              <div id="agent-prompts" class="px-4 py-2 border-b border-white/10 flex flex-wrap gap-2 bg-navy-950/40"></div>
+
+              <!-- Messages -->
+              <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+
+              <!-- Input -->
+              <form id="chat-form" class="p-3 border-t border-white/10 bg-navy-900/60 flex gap-2">
+                <input id="chat-input" type="text" placeholder="Posez une question à l'agent IA..." class="flex-1 rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-gold" />
+                <button id="chat-send" type="submit" class="px-4 py-2.5 rounded-xl bg-amber-gold text-navy-950 font-bold text-xs hover:bg-amber-light transition shrink-0">
+                  Envoyer
+                </button>
+              </form>
+            </div>
+
+            <!-- Interactive QCM -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between h-[560px]">
+              <div class="overflow-y-auto pr-1 flex-1">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm font-bold text-white">QCM Interactif</h4>
+                  <span id="qcm-score-badge" class="px-2.5 py-0.5 rounded-full bg-amber-gold/20 text-amber-light text-[11px] font-bold">Score : 0 / 8</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mb-3">Extrait du <em>Livre des exercices</em> de Dr Kouadio Djoko Luis Stéphane (DEHL).</p>
+                <div id="qcm-container" class="space-y-4"></div>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex gap-2">
+                <button onclick="gradeQCM()" class="flex-1 py-2 rounded-xl bg-emerald-ufhb hover:bg-emerald-glow text-white text-xs font-bold transition">Corriger le QCM</button>
+                <button onclick="resetQCM()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition">Réinitialiser</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PROFESSOR AI SUPERVISION -->
+        <section id="tab-professor" class="tab-panel hidden animate-fade space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Broadcast Announcement -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-bold text-white">Diffuser une annonce sur le campus</h4>
+              <p class="text-xs text-slate-400">Visible immédiatement dans la bannière supérieure de tous les espaces.</p>
+              <textarea id="announce-input" rows="3" class="w-full rounded-xl bg-navy-950 border border-white/15 p-3 text-xs text-white focus:outline-none focus:border-amber-gold" placeholder="Ex : Soutenance des projets VR du Siglo de Oro vendredi à 15h..."></textarea>
+              <button onclick="publishAnnouncement()" class="w-full py-2 rounded-xl bg-amber-gold text-navy-950 text-xs font-bold hover:bg-amber-light transition">
+                Publier l'annonce
+              </button>
+            </div>
+
+            <!-- Add Course -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-bold text-white">Ajouter un nouveau cours au syllabus</h4>
+              <input id="new-course-title" type="text" placeholder="Intitulé du cours" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-glow" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="new-course-level" class="rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white">
+                  <option value="L1">Licence 1</option>
+                  <option value="L2">Licence 2</option>
+                  <option value="L3" selected>Licence 3</option>
+                  <option value="M1">Master 1</option>
+                  <option value="M2">Master 2</option>
+                </select>
+                <select id="new-course-sem" class="rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white">
+                  <option value="1">Semestre 1</option>
+                  <option value="2" selected>Semestre 2</option>
+                </select>
+              </div>
+              <button onclick="addNewCourse()" class="w-full py-2 rounded-xl bg-emerald-ufhb hover:bg-emerald-glow text-white text-xs font-bold transition">
+                Ajouter le cours
+              </button>
+            </div>
+
+            <!-- Add Learner -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-bold text-white">Inscrire un nouvel apprenant</h4>
+              <input id="new-learner-name" type="text" placeholder="Nom complet" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-gold" />
+              <input id="new-learner-email" type="email" placeholder="email@ufhb.ci" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-gold" />
+              <button onclick="addNewLearner()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition">
+                Ajouter au commutateur
+              </button>
+            </div>
+          </div>
+
+          <!-- Submissions & Usage Stats -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-2xl p-5">
+              <h4 class="text-sm font-bold text-white mb-4">Statistiques d'utilisation des 4 Agents IA</h4>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1"><span class="text-blue-300 font-semibold">Agent 1 — Syllabus &amp; CM</span><span>142 interactions</span></div>
+                  <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-blue-400" style="width: 78%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span class="text-emerald-glow font-semibold">Agent 2 — TD &amp; Exercices</span><span>198 interactions</span></div>
+                  <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-emerald-glow" style="width: 92%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span class="text-amber-gold font-semibold">Agent 3 — TP VR &amp; Digital Twin</span><span>84 interactions</span></div>
+                  <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-amber-gold" style="width: 54%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span class="text-purple-300 font-semibold">Agent 4 — Expérience Pro &amp; Métiers</span><span>67 interactions</span></div>
+                  <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width: 44%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <h4 class="text-sm font-bold text-white mb-3">Suivi des travaux remis (DEHL)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-white/10 text-slate-400">
+                      <th class="py-2 pr-2">Apprenant</th>
+                      <th class="py-2 pr-2">Travail</th>
+                      <th class="py-2 pr-2">Statut</th>
+                      <th class="py-2">Note</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/5">
+                    <tr>
+                      <td class="py-2.5 pr-2 font-medium text-white">Dr Kouadio Djoko</td>
+                      <td class="py-2.5 pr-2 text-slate-300">Syllabus Siglo de Oro (L3)</td>
+                      <td class="py-2.5 pr-2"><span class="px-2 py-0.5 rounded-full bg-emerald-ufhb/30 text-emerald-200 text-[10px]">Validé</span></td>
+                      <td class="py-2.5 font-bold text-amber-gold">19/20</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-2 font-medium text-white">Aïcha Kone</td>
+                      <td class="py-2.5 pr-2 text-slate-300">Commentaire La vida es sueño</td>
+                      <td class="py-2.5 pr-2"><span class="px-2 py-0.5 rounded-full bg-amber-gold/20 text-amber-light text-[10px]">En cours</span></td>
+                      <td class="py-2.5 text-slate-400">—</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-2 font-medium text-white">Jean-Marc Yao</td>
+                      <td class="py-2.5 pr-2 text-slate-300">QCM Historia de la literatura</td>
+                      <td class="py-2.5 pr-2"><span class="px-2 py-0.5 rounded-full bg-emerald-ufhb/30 text-emerald-200 text-[10px]">Corrigé</span></td>
+                      <td class="py-2.5 font-bold text-emerald-glow">16/20</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: Learners, 24 Courses, 4 AI Agents, QCM, VR Rooms
+    // =========================================================================
+    const learners = {
+      djoko: {
+        name: 'Dr KOUADIO Djoko Luis Stéphane',
+        initials: 'KD',
+        role: "Maître de Conférences • UFR LLC • Département d'Études Hispaniques et Lusophones (DEHL)",
+        email: 'djokoluiskouadio@gmail.com'
+      },
+      marie: {
+        name: 'Aïcha KONE',
+        initials: 'AK',
+        role: 'Étudiante Master 1 • Filière Espagnole (DEHL) • UFHB',
+        email: 'aicha.kone@ufhb.ci'
+      },
+      yao: {
+        name: 'Jean-Marc YAO',
+        initials: 'JY',
+        role: 'Étudiant Licence 3 • Filière Espagnole (DEHL) • UFHB',
+        email: 'jm.yao@ufhb.ci'
+      }
+    };
+
+    const semester1Courses = [
+      { id: 1, title: 'Historia de la literatura española', level: 'L1', hours: '08h' },
+      { id: 2, title: 'Novela española del siglo XX', level: 'L2', hours: '10h' },
+      { id: 3, title: 'Teoría literaria', level: 'L2', hours: '15h' },
+      { id: 4, title: 'Comentario de textos literarios', level: 'L3', hours: '18h' },
+      { id: 5, title: 'Enfoques teóricos en literatura', level: 'L3', hours: '12h' },
+      { id: 6, title: 'Textos literarios y lectura analítica', level: 'L3', hours: '12h' },
+      { id: 7, title: 'Argumentación directa e indirecta', level: 'M1', hours: '18h' },
+      { id: 8, title: 'Redacción de un proyecto de investigación en literatura', level: 'M1', hours: '12h' },
+      { id: 9, title: 'Literatura de ideas en España', level: 'M2', hours: '18h' },
+      { id: 10, title: 'Nuevas escrituras en España', level: 'M2', hours: '12h' },
+      { id: 11, title: 'Literatura infantil en España', level: 'M2', hours: '12h' },
+      { id: 12, title: 'Literatura, artes y cultura en la España decimonónica', level: 'M2', hours: '12h' },
+      { id: 13, title: 'Poesía medieval y Generación del 27', level: 'M2', hours: '12h' },
+      { id: 14, title: 'Prosa medieval y auto sacramental', level: 'M2', hours: '12h' }
+    ];
+
+    const semester2Courses = [
+      { id: 15, title: 'Introducción a la métrica hispánica', level: 'L1', hours: '12h' },
+      { id: 16, title: 'Teatro, escenografía y representaciones cinematográficas', level: 'L1', hours: '12h' },
+      { id: 17, title: 'Literatura y paraliteratura', level: 'L2', hours: '10h' },
+      { id: 18, title: 'Poesía y teatro del Siglo de Oro (UE LSO660601)', level: 'L3', hours: '30h', featured: true },
+      { id: 19, title: 'Novela posfranquista', level: 'L3', hours: '12h' },
+      { id: 20, title: 'Literatura del exilio español', level: 'L3', hours: '12h' },
+      { id: 21, title: 'Poesía y teatro del siglo XVIII', level: 'M1', hours: '18h' },
+      { id: 22, title: 'Novela del siglo XVIII', level: 'M1', hours: '18h' },
+      { id: 23, title: 'De la literatura romántica y realista a la literatura policíaca y erótica', level: 'M1', hours: '10h' },
+      { id: 24, title: 'Literatura digital y cine español', level: 'M1', hours: '10h' }
+    ];
+
+    const qcmData = [
+      { q: '1. ¿Cuál es una de las primeras manifestaciones de la literatura castellana?', options: ['a) El Quijote', 'b) El Cantar de mio Cid', 'c) La Regenta', 'd) La casa de Bernarda Alba'], ans: 1, exp: 'Le Cantar de mio Cid (XIIe siècle) est le plus ancien grand poème épique conservé en castillan.' },
+      { q: '2. El Renacimiento español se caracteriza principalmente por:', options: ['a) El rechazo de la cultura clásica', 'b) La defensa exclusiva medieval', 'c) La recuperación de los modelos grecolatinos y el humanismo', 'd) La desaparición de la poesía'], ans: 2, exp: 'La Renaissance espagnole valorise l’humanisme et le retour aux modèles gréco-latins.' },
+      { q: '3. El Siglo de Oro español comprende fundamentalmente:', options: ['a) Los siglos X y XI', 'b) Los siglos XVI y XVII', 'c) Los siglos XVIII y XIX', 'd) El siglo XX'], ans: 1, exp: 'Le Siècle d’Or couvre les XVIe (Renaissance) et XVIIe (Baroque) siècles.' },
+      { q: '4. Miguel de Cervantes es autor de:', options: ['a) El Lazarillo de Tormes', 'b) Fuenteovejuna', 'c) Don Quijote de la Mancha', 'd) La vida es sueño'], ans: 2, exp: 'Cervantes a publié Don Quijote en 1605 et 1615.' },
+      { q: '5. El Romanticismo español concede una gran importancia a:', options: ['a) La razón científica exclusiva', 'b) La libertad individual, los sentimientos y la imaginación', 'c) La imitación clásica estricta', 'd) La eliminación de la subjetividad'], ans: 1, exp: 'Le Romantisme privilégie le moi, la liberté créatrice et l’imagination.' },
+      { q: '6. El tremendismo se caracteriza por:', options: ['a) La idealización rural', 'b) La representación de aspectos violentos y degradantes', 'c) Temas medievales exclusivos', 'd) El rechazo narrativo'], ans: 1, exp: 'Exemplifié par La familia de Pascual Duarte (1942) de Camilo José Cela.' },
+      { q: '7. La narratología estudia principalmente:', options: ['a) La biografía del escritor', 'b) Las estructuras y mecanismos del relato', 'c) La historia política', 'd) La evolución lingüística'], ans: 1, exp: 'Elle analyse narrateur, focalisation, temps narratif et espace.' },
+      { q: '8. El conceptismo barroco se caracteriza por:', options: ['a) La concentración de ideas y la agudeza conceptual', 'b) La simplicidad absoluta', 'c) El rechazo de juegos intelectuales', 'd) La eliminación de metáforas'], ans: 0, exp: 'Associé à Francisco de Quevedo, opposé au cultéranisme de Góngora.' }
+    ];
+
+    const agentsConfig = {
+      cm: {
+        name: 'Agent 1 : Syllabus & Cours Magistraux (CM)',
+        desc: 'Synthèses, plans de cours, objectifs et bibliographies des 24 cours DEHL.',
+        welcome: "Bonjour ! Je suis l'Agent 1 (Syllabus & CM) de PiMax University. Je peux résumer n'importe lequel des 24 cours de Dr Kouadio Djoko (du Cantar de mio Cid à la littérature numérique), générer un plan détaillé ou une bibliographie commentée.",
+        prompts: ['Plan du cours Siglo de Oro (L3)', 'Objectifs de Novela española del siglo XX', 'Différence conceptismo vs culteranismo'],
+        system: "Tu es l'Agent IA 1 (Syllabus & Cours Magistraux - CM) de PiMax University (PEE-UFHB), supervisé par le Pr KOBENAN Signo Joseph. Tu assistes Dr KOUADIO Djoko Luis Stéphane (DEHL, Filière Espagnole) et ses étudiants. Réponds en français clair et académique en conservant les titres et citations en espagnol. Tu maîtrises parfaitement les 24 cours (Semestre 1 : 1-14, Semestre 2 : 15-24) et notamment 'Poesía y teatro del Siglo de Oro' (L3, 30h, UE LSO660601)."
+      },
+      td: {
+        name: 'Agent 2 : TD & Exercices Interactifs',
+        desc: 'Accompagnement aux commentaires de textes, dissertations et QCM.',
+        welcome: "Bienvenue ! Je suis l'Agent 2 (TD & Exercices). Choisissez un extrait du Livre des exercices (La Celestina, Don Quijote, Romancero gitano, La vida es sueño, Soneto V...) et je vous guide pas à pas avec la grille sur 20 points.",
+        prompts: ['Commenter le monologue de Segismundo', 'Aide sur La Celestina (1499)', 'Méthode de commentaire en 5 étapes'],
+        system: "Tu es l'Agent IA 2 (TD & Exercices) de PiMax University (PEE-UFHB). Tu guides les étudiants dans le commentaire composé, la dissertation et les QCM du Livre des exercices de Dr KOUADIO Djoko Luis Stéphane (La Celestina, Pascual Duarte, Don Quijote, Romancero gitano, El Conde Lucanor, El gran teatro del mundo, La Regenta, Rimas de Bécquer, Soneto V, La vida es sueño). Utilise la grille /20 points (Compréhension 4, Pertinence 4, Exemples 4, Structure 3, Langue 3, Bibliographie 2)."
+      },
+      tp: {
+        name: 'Agent 3 : TP Expérientiels & VR / Digital Twin',
+        desc: 'Conception de scénarios immersifs et mises en scène virtuelles.',
+        welcome: "Salutations ! Je suis l'Agent 3 (TP VR & Digital Twin). Ensemble, nous transformons la littérature espagnole en expériences immersives : mise en scène de Calderón dans le Corral de Comedias VR, analyse métrique interactive ou adaptation cinématographique.",
+        prompts: ['Scénario VR : La vida es sueño', 'Atelier métrique interactive (Bécquer)', 'Adapter La casa de Bernarda Alba au cinéma'],
+        system: "Tu es l'Agent IA 3 (TP Expérientiels, Réalité Virtuelle & Digital Twin) de PiMax University (PEE-UFHB). Tu conçois des scénarios pratiques concrets en VR et jumeau numérique pour les cours de Dr KOUADIO Djoko (Corral de Comedias virtuel pour Lope de Vega et Calderón, studio de métrique hispanique, laboratoire d'humanités numériques et adaptations cinéma)."
+      },
+      career: {
+        name: 'Agent 4 : Expérience Professionnelle & Métiers',
+        desc: 'Débouchés, MOOC/FOAD, édition numérique et simulations d’entretien.',
+        welcome: "Bonjour ! Je suis l'Agent 4 (Expérience Professionnelle & Métiers). Je relie vos compétences en études hispaniques et TICE aux métiers d'avenir : enseignant-chercheur, concepteur FOAD/MOOC, éditeur numérique, scénariste ou médiateur culturel.",
+        prompts: ['Métiers liés à la littérature numérique', 'Simuler un entretien de médiateur culturel', 'Valoriser les compétences FOAD/CAMES'],
+        system: "Tu es l'Agent IA 4 (Expérience Professionnelle & Métiers) de PiMax University (PEE-UFHB). Tu aides Dr KOUADIO Djoko et ses étudiants hispanistes à valoriser leurs capabilités sur le marché du travail : enseignant-chercheur, concepteur pédagogique FOAD/MOOC, éditeur numérique, scénariste/adaptateur, médiateur culturel, traducteur/interprète, chargé de communication internationale."
+      }
+    };
+
+    const vrRooms = [
+      { id: 0, name: 'Amphithéâtre Virtuel CM', x: 0.16, y: 0.25, w: 0.22, h: 0.24, color: '#2563eb', cap: '38 avatars connectés', desc: 'Salle de cours magistraux haute capacité avec projection synchronisée des 24 syllabus de la filière espagnole.', scenario: 'Présentation interactive de la Génération del 27 avec frise chronologique 3D et quiz en direct.', avatars: ['Pr Kobenan', 'Dr Kouadio', 'Aïcha', 'Jean-Marc', '+34'] },
+      { id: 1, name: 'Studio TD & Analyse', x: 0.62, y: 0.22, w: 0.22, h: 0.24, color: '#0f7a4a', cap: '14 avatars connectés', desc: 'Espace collaboratif dédié aux commentaires de textes (La Celestina, Don Quijote, La Regenta) et travaux en sous-groupes.', scenario: 'Atelier de lecture analytique de Romancero gitano : annotation collective des symboles et champs lexicaux.', avatars: ['Dr Kouadio', 'Agent 2 TD', 'Moussa', 'Fatou'] },
+      { id: 2, name: 'Scène Théâtre VR — Corral de Comedias', x: 0.37, y: 0.42, w: 0.25, h: 0.28, color: '#f59e0b', cap: '12 avatars connectés', desc: "Reconstitution en jumeau numérique d'un corral espagnol du XVIIe siècle pour la mise en scène interactive de La vida es sueño de Calderón.", scenario: "Placer Segismundo au centre du patio, régler l'éclairage baroque (clair-obscur) et analyser la résonance du monologue : « ¿Qué es la vida? Un frenesí... ».", avatars: ['Pr Kobenan', 'Dr Kouadio', 'Agent 3 TP', 'Aïcha', '+8'] },
+      { id: 3, name: 'Labo Digital Twin & Humanités Num.', x: 0.14, y: 0.63, w: 0.23, h: 0.23, color: '#7c3aed', cap: '9 avatars connectés', desc: 'Laboratoire d’analyse de la littérature numérique, hypertexte, adaptations cinéma/théâtre et outils FOAD/MOOC.', scenario: 'Comparaison immersive entre Nocilla Dream (Agustín Fernández Mallo) et la narration transmedia.', avatars: ['Dr Kouadio', 'Agent 4 Métiers', 'Kouassi'] },
+      { id: 4, name: 'Salle Coworking Étudiants', x: 0.64, y: 0.62, w: 0.22, h: 0.23, color: '#0891b2', cap: '16 avatars connectés', desc: 'Espace de co-création pour préparer les exposés collectifs (Groupes 1 à 4) et les projets de recherche de Master.', scenario: 'Table ronde collaborative sur le thème « Mémoire historique et identité dans le roman postfranquiste ».', avatars: ['Aïcha', 'Jean-Marc', 'Salimata', '+13'] }
+    ];
+
+    let activeAgent = 'cm';
+    let activeRoom = 2;
+    let micOn = false;
+    let camOn = false;
+    let brushColor = '#f59e0b';
+    let drawing = false;
+    const chatHistories = { cm: [], td: [], tp: [], career: [] };
+
+    // =========================================================================
+    // INIT & NAVIGATION
+    // =========================================================================
+    function showToast(msg, icon = '✦') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3400);
+    }
+
+    const tabTitles = {
+      dashboard: 'Tableau de bord — PiMax University',
+      student: 'Espace Personnel & Syllabus (24 Cours)',
+      vr: 'Coworking Immersif — VR & Digital Twin',
+      agents: '4 Agents IA Pédagogiques & QCM',
+      professor: 'Supervision — Pr KOBENAN Signo Joseph'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('tab-active', b.dataset.tab === tabId);
+      });
+      document.getElementById('page-title').textContent = tabTitles[tabId] || 'PiMax University';
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      if (tabId === 'vr') {
+        setTimeout(() => { resizeVrCanvas(); drawVrCampus(); resizeWhiteboard(); }, 60);
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('open-sidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+    });
+    document.getElementById('close-sidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+    });
+
+    // Learner switcher
+    document.getElementById('learner-select').addEventListener('change', (e) => {
+      const l = learners[e.target.value];
+      if (!l) return;
+      document.getElementById('learner-name').textContent = l.name;
+      document.getElementById('learner-avatar').textContent = l.initials;
+      document.getElementById('learner-role').textContent = l.role;
+      document.getElementById('learner-email').textContent = l.email;
+      document.getElementById('sidebar-email').textContent = l.email;
+      showToast('Profil basculé vers ' + l.name);
+    });
+
+    // Render Syllabus Lists
+    function renderCourses() {
+      const s1 = document.getElementById('semester1-list');
+      const s2 = document.getElementById('semester2-list');
+      s1.innerHTML = semester1Courses.map(c => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-glow/40 transition flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="text-emerald-glow font-bold mr-1.5">Cours ${c.id}.</span>
+            <span class="text-slate-100 font-medium">${c.title}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded bg-navy-800 text-slate-300 text-[10px]">${c.level}</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-ufhb/20 text-emerald-200 text-[10px]">${c.hours}</span>
+          </div>
+        </div>
+      `).join('');
+
+      s2.innerHTML = semester2Courses.map(c => `
+        <div class="p-3 rounded-xl ${c.featured ? 'bg-amber-gold/10 border-amber-gold/50' : 'bg-white/5 border-white/10'} border hover:border-amber-gold/50 transition flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="text-amber-gold font-bold mr-1.5">Cours ${c.id}.</span>
+            <span class="text-slate-100 font-medium">${c.title}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded bg-navy-800 text-slate-300 text-[10px]">${c.level}</span>
+            <span class="px-2 py-0.5 rounded bg-amber-gold/20 text-amber-light text-[10px]">${c.hours}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('kpi-courses').textContent = semester1Courses.length + semester2Courses.length;
+    }
+
+    // =========================================================================
+    // INTERACTIVE QCM
+    // =========================================================================
+    function renderQCM() {
+      const container = document.getElementById('qcm-container');
+      container.innerHTML = qcmData.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs" id="qcm-card-${idx}">
+          <p class="font-semibold text-white">${item.q}</p>
+          <div class="space-y-1">
+            ${item.options.map((opt, oi) => `
+              <label class="flex items-start gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="radio" name="qcm-${idx}" value="${oi}" class="mt-0.5 accent-amber-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="qcm-fb-${idx}" class="hidden text-[11px] pt-1 border-t border-white/10"></p>
+        </div>
+      `).join('');
+    }
+
+    function gradeQCM() {
+      let score = 0;
+      qcmData.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="qcm-${idx}"]:checked`);
+        const fb = document.getElementById(`qcm-fb-${idx}`);
+        const card = document.getElementById(`qcm-card-${idx}`);
+        fb.classList.remove('hidden');
+        if (chosen && parseInt(chosen.value, 10) === item.ans) {
+          score++;
+          fb.className = 'text-[11px] pt-1 border-t border-emerald-glow/30 text-emerald-glow';
+          fb.textContent = '✓ Correct ! ' + item.exp;
+          card.style.borderColor = 'rgba(20, 163, 99, 0.5)';
+        } else {
+          fb.className = 'text-[11px] pt-1 border-t border-amber-gold/30 text-amber-light';
+          fb.textContent = '✗ Réponse attendue : ' + item.options[item.ans] + ' — ' + item.exp;
+          card.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        }
+      });
+      document.getElementById('qcm-score-badge').textContent = `Score : ${score} / ${qcmData.length}`;
+      showToast(`QCM corrigé : ${score} / ${qcmData.length}`, score >= 5 ? '🏆' : '📝');
+    }
+
+    function resetQCM() {
+      renderQCM();
+      document.getElementById('qcm-score-badge').textContent = `Score : 0 / ${qcmData.length}`;
+    }
+
+    // =========================================================================
+    // 4 AI AGENTS & GEMINI API
+    // =========================================================================
+    function selectAgentAndGo(agentKey) {
+      setActiveAgent(agentKey);
+      switchTab('agents');
+    }
+
+    function setActiveAgent(agentKey) {
+      activeAgent = agentKey;
+      const cfg = agentsConfig[agentKey];
+      document.getElementById('active-agent-name').textContent = cfg.name;
+      document.getElementById('active-agent-desc').textContent = cfg.desc;
+
+      document.querySelectorAll('.agent-select-btn').forEach(btn => {
+        const isCurrent = btn.dataset.agent === agentKey;
+        btn.className = isCurrent
+          ? 'agent-select-btn p-4 rounded-2xl border text-left transition bg-amber-gold/15 border-amber-gold/60'
+          : 'agent-select-btn p-4 rounded-2xl border text-left transition glass-card border-white/10 hover:border-white/25';
+      });
+
+      const promptsEl = document.getElementById('agent-prompts');
+      promptsEl.innerHTML = cfg.prompts.map(p => `
+        <button type="button" onclick="sendQuickPrompt('${p.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-gold/20 border border-white/10 text-[11px] text-slate-200 transition">
+          ${p}
+        </button>
+      `).join('');
+
+      if (chatHistories[agentKey].length === 0) {
+        chatHistories[agentKey].push({ role: 'assistant', text: cfg.welcome });
+      }
+      renderChat();
+    }
+
+    document.querySelectorAll('.agent-select-btn').forEach(btn => {
+      btn.addEventListener('click', () => setActiveAgent(btn.dataset.agent));
+    });
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = chatHistories[activeAgent].map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed ${
+            m.role === 'user'
+              ? 'bg-amber-gold text-navy-950 font-medium'
+              : 'bg-navy-800 border border-white/10 text-slate-100 whitespace-pre-line'
+          }">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chat-input').value = text;
+      document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+    }
+
+    async function callGemini(systemPrompt, userText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: userText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+      const resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('API Error');
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty response');
+      return text;
+    }
+
+    function fallbackReply(agent, q) {
+      if (agent === 'cm') return `📘 Synthèse CM (PiMax University) :\nConcernant « ${q} », le cours **Poesía y teatro del Siglo de Oro (L3, UE LSO660601)** s'articule en 4 chapitres : (1) Poésie de la Renaissance et du Baroque (Garcilaso, Góngora, Quevedo), (2) Structure du théâtre et corrales, (3) Lope de Vega et la Comedia Nueva, (4) Calderón et La vida es sueño.`;
+      if (agent === 'td') return `✍️ Accompagnement TD :\nPour « ${q} », structurez votre réponse selon la grille sur 20 points : Compréhension (4), Pertinence de l'analyse (4), Exemples textuels (4), Clarté et structure (3), Langue (3) et Bibliographie (2).`;
+      if (agent === 'tp') return `🥽 Scénario TP VR & Digital Twin :\nDans la salle **Corral de Comedias VR**, positionnez le personnage principal sous un éclairage baroque clair-obscur, invitez 4 pairs à interpréter les répliques et notez les symboles clés sur le tableau blanc partagé.`;
+      return `💼 Orientation Métiers :\nÀ partir de « ${q} », vous pouvez valoriser vos compétences en ingénierie FOAD/MOOC, édition numérique, médiation culturelle, traduction/interprétariat et enseignement-recherche (CAMES).`;
+    }
+
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      chatHistories[activeAgent].push({ role: 'user', text });
+      chatHistories[activeAgent].push({ role: 'assistant', text: 'Réflexion en cours…' });
+      renderChat();
+
+      try {
+        const reply = await callGemini(agentsConfig[activeAgent].system, text);
+        chatHistories[activeAgent][chatHistories[activeAgent].length - 1] = { role: 'assistant', text: reply };
+      } catch (err) {
+        chatHistories[activeAgent][chatHistories[activeAgent].length - 1] = { role: 'assistant', text: fallbackReply(activeAgent, text) };
+      }
+      renderChat();
+    });
+
+    // =========================================================================
+    // VR & DIGITAL TWIN CANVAS
+    // =========================================================================
+    const vrCanvas = document.getElementById('vr-canvas');
+    const vrCtx = vrCanvas.getContext('2d');
+
+    function resizeVrCanvas() {
+      const parent = vrCanvas.parentElement;
+      if (!parent || parent.clientWidth === 0) return;
+      vrCanvas.width = parent.clientWidth;
+      vrCanvas.height = parent.clientHeight;
+    }
+
+    function drawVrCampus() {
+      const w = vrCanvas.width;
+      const h = vrCanvas.height;
+      if (!w || !h) return;
+
+      vrCtx.clearRect(0, 0, w, h);
+      // Subtle isometric grid
+      vrCtx.strokeStyle = 'rgba(255,255,255,0.05)';
+      vrCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 32) { vrCtx.beginPath(); vrCtx.moveTo(x, 0); vrCtx.lineTo(x, h); vrCtx.stroke(); }
+      for (let y = 0; y < h; y += 32) { vrCtx.beginPath(); vrCtx.moveTo(0, y); vrCtx.lineTo(w, y); vrCtx.stroke(); }
+
+      // Connecting pathways to central Corral
+      const cRoom = vrRooms[2];
+      const cx = (cRoom.x + cRoom.w / 2) * w;
+      const cy = (cRoom.y + cRoom.h / 2) * h;
+      vrCtx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+      vrCtx.setLineDash([6, 6]);
+      vrCtx.lineWidth = 2;
+      vrRooms.forEach((r, i) => {
+        if (i === 2) return;
+        vrCtx.beginPath();
+        vrCtx.moveTo(cx, cy);
+        vrCtx.lineTo((r.x + r.w / 2) * w, (r.y + r.h / 2) * h);
+        vrCtx.stroke();
+      });
+      vrCtx.setLineDash([]);
+
+      // Rooms
+      vrRooms.forEach((r, idx) => {
+        const rx = r.x * w, ry = r.y * h, rw = r.w * w, rh = r.h * h;
+        const isActive = idx === activeRoom;
+
+        // Shadow/depth
+        vrCtx.fillStyle = 'rgba(0,0,0,0.45)';
+        vrCtx.fillRect(rx + 6, ry + 8, rw, rh);
+
+        // Room base
+        vrCtx.fillStyle = isActive ? 'rgba(24, 48, 88, 0.95)' : 'rgba(16, 32, 61, 0.85)';
+        vrCtx.strokeStyle = isActive ? '#f59e0b' : r.color;
+        vrCtx.lineWidth = isActive ? 3 : 1.5;
+        vrCtx.beginPath();
+        vrCtx.roundRect(rx, ry, rw, rh, 12);
+        vrCtx.fill();
+        vrCtx.stroke();
+
+        // Top accent bar
+        vrCtx.fillStyle = r.color;
+        vrCtx.beginPath();
+        vrCtx.roundRect(rx + 8, ry + 8, rw - 16, 6, 3);
+        vrCtx.fill();
+
+        // Title
+        vrCtx.fillStyle = '#ffffff';
+        vrCtx.font = 'bold 11px Inter, sans-serif';
+        vrCtx.textAlign = 'center';
+        const shortName = r.name.length > 26 ? r.name.slice(0, 24) + '…' : r.name;
+        vrCtx.fillText(shortName, rx + rw / 2, ry + rh / 2 + 2);
+
+        // Avatar dots
+        for (let a = 0; a < 3; a++) {
+          vrCtx.fillStyle = a === 0 ? '#f59e0b' : '#14a363';
+          vrCtx.beginPath();
+          vrCtx.arc(rx + rw / 2 - 14 + a * 14, ry + rh - 16, 4.5, 0, Math.PI * 2);
+          vrCtx.fill();
+        }
+      });
+    }
+
+    function updateRoomPanel(idx) {
+      activeRoom = idx;
+      const r = vrRooms[idx];
+      document.getElementById('vr-active-label').textContent = r.name;
+      document.getElementById('room-title').textContent = r.name;
+      document.getElementById('room-capacity').textContent = r.cap;
+      document.getElementById('room-desc').textContent = r.desc;
+      document.getElementById('room-scenario').textContent = r.scenario;
+      document.getElementById('room-avatars').innerHTML = r.avatars.map(a =>
+        `<span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] text-slate-200 border border-white/10">${a}</span>`
+      ).join('');
+      drawVrCampus();
+    }
+
+    vrCanvas.addEventListener('click', (e) => {
+      const rect = vrCanvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) / vrCanvas.width;
+      const my = (e.clientY - rect.top) / vrCanvas.height;
+      const hit = vrRooms.findIndex(r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
+      if (hit !== -1) {
+        updateRoomPanel(hit);
+        showToast('Salle sélectionnée : ' + vrRooms[hit].name, '🥽');
+      }
+    });
+
+    function toggleMedia(type) {
+      if (type === 'mic') {
+        micOn = !micOn;
+        const b = document.getElementById('btn-mic');
+        b.textContent = micOn ? '🎤 Micro : ON' : '🎤 Micro : OFF';
+        b.className = micOn
+          ? 'px-3 py-1.5 rounded-xl bg-emerald-ufhb text-xs font-semibold text-white border border-emerald-glow transition'
+          : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition';
+      } else {
+        camOn = !camOn;
+        const b = document.getElementById('btn-cam');
+        b.textContent = camOn ? '📷 Caméra : ON' : '📷 Caméra : OFF';
+        b.className = camOn
+          ? 'px-3 py-1.5 rounded-xl bg-amber-gold text-xs font-semibold text-navy-950 border border-amber-light transition'
+          : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition';
+      }
+    }
+
+    function launchVrSession() {
+      showToast('Session VR lancée dans : ' + vrRooms[activeRoom].name, '🚀');
+    }
+
+    // Whiteboard
+    const wbCanvas = document.getElementById('whiteboard-canvas');
+    const wbCtx = wbCanvas.getContext('2d');
+
+    function resizeWhiteboard() {
+      const parent = wbCanvas.parentElement;
+      if (!parent || parent.clientWidth === 0) return;
+      wbCanvas.width = parent.clientWidth;
+      wbCanvas.height = parent.clientHeight;
+      wbCtx.fillStyle = '#050b18';
+      wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+    }
+
+    function setBrushColor(c) { brushColor = c; }
+    function clearWhiteboard() {
+      wbCtx.fillStyle = '#050b18';
+      wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+    }
+
+    function getPos(e) {
+      const rect = wbCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    ['mousedown', 'touchstart'].forEach(evt => wbCanvas.addEventListener(evt, (e) => {
+      drawing = true;
+      const p = getPos(e);
+      wbCtx.beginPath();
+      wbCtx.moveTo(p.x, p.y);
+    }));
+    ['mousemove', 'touchmove'].forEach(evt => wbCanvas.addEventListener(evt, (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      wbCtx.strokeStyle = brushColor;
+      wbCtx.lineWidth = 2.5;
+      wbCtx.lineCap = 'round';
+      wbCtx.lineTo(p.x, p.y);
+      wbCtx.stroke();
+    }, { passive: false }));
+    ['mouseup', 'mouseleave', 'touchend'].forEach(evt => wbCanvas.addEventListener(evt, () => { drawing = false; }));
+
+    // =========================================================================
+    // PROFESSOR AI SUPERVISION ACTIONS
+    // =========================================================================
+    function publishAnnouncement() {
+      const txt = document.getElementById('announce-input').value.trim();
+      if (!txt) return;
+      document.getElementById('campus-announcement-text').textContent = txt;
+      document.getElementById('campus-banner').classList.remove('hidden');
+      document.getElementById('announce-input').value = '';
+      showToast('Annonce diffusée à tout le campus !', '📢');
+    }
+
+    function addNewCourse() {
+      const title = document.getElementById('new-course-title').value.trim();
+      const level = document.getElementById('new-course-level').value;
+      const sem = document.getElementById('new-course-sem').value;
+      if (!title) return;
+      const total = semester1Courses.length + semester2Courses.length + 1;
+      const obj = { id: total, title, level, hours: '12h' };
+      if (sem === '1') semester1Courses.push(obj);
+      else semester2Courses.push(obj);
+      renderCourses();
+      document.getElementById('new-course-title').value = '';
+      showToast(`Cours ajouté au Semestre ${sem} : ${title}`, '📚');
+    }
+
+    function addNewLearner() {
+      const name = document.getElementById('new-learner-name').value.trim();
+      const email = document.getElementById('new-learner-email').value.trim();
+      if (!name || !email) return;
+      const key = 'u_' + Date.now();
+      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      learners[key] = { name, initials, role: 'Apprenant inscrit • PiMax University', email };
+      const sel = document.getElementById('learner-select');
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = name;
+      sel.appendChild(opt);
+      document.getElementById('new-learner-name').value = '';
+      document.getElementById('new-learner-email').value = '';
+      showToast(`${name} inscrit au campus virtuel !`, '🎓');
+    }
+
+    // Boot
+    window.addEventListener('load', () => {
+      renderCourses();
+      renderQCM();
+      setActiveAgent('cm');
+      updateRoomPanel(2);
+    });
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('tab-vr').classList.contains('hidden')) {
+        resizeVrCanvas();
+        drawVrCampus();
+        resizeWhiteboard();
+      }
+    });
+  </script>
+</body>
+</html>
